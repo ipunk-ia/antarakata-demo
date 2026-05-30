@@ -1,0 +1,6 @@
+{
+  "name": "Antarakata Coffee",
+  "description": "Specialty coffee house in Semarang and Solo. Est. 2016. High-contrast bold zine interface for all-day meal, specialty coffee & dessert.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

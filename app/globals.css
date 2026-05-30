@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-black-900: #1e1b16; /* on-surface */
+  --color-black-800: #33302a; /* inverse-surface */
+  --color-black-700: #4a473c;
+  --color-cream-100: #fff8f0; /* surface */
+  --color-cream-dim: #f7f0e6; /* inverse-on-surface */
+
+  --color-yellow-400: #ffcf21; /* primary-container */
+  --color-yellow-300: #efc140; /* inverse-primary */
+
+  --color-red-500: #af3016; /* secondary */
+  
+  --font-display: var(--font-syne), sans-serif;
+  --font-sans: var(--font-bricolage), sans-serif;
+  --font-mono: var(--font-space-grotesk), monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-black-900);
+  }
+}
+
+.zine-btn {
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  box-shadow: 0px 0px 0px 0px var(--color-black-900);
+}
+.zine-btn:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0px 0px var(--color-black-900);
+}
+
+.zine-card-hover {
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  box-shadow: 0px 0px 0px 0px var(--color-black-900);
+}
+.zine-card-hover:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 6px 6px 0px 0px var(--color-yellow-400);
+}
+
+/* SVG Texture grain */
+.grain-overlay::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.grain-overlay-strong::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Hide scrollbar for gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
